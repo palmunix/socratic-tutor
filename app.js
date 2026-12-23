@@ -212,8 +212,27 @@
 
   /* ---------- the model call ---------- */
 
+  // The model drifts towards "clarify" every turn if nothing pushes it. Naming
+  // the moves already used keeps the session varied, which is the point of the
+  // move badges in the first place.
+  function systemFor() {
+    if (!state.moves.length) return SYSTEM;
+    const used = state.moves.map(moveLabel).join(", ");
+    const left = MOVES.filter((m) => state.moves.indexOf(m.id) < 0)
+      .map((m) => m.id)
+      .join("|");
+    return (
+      SYSTEM +
+      "\n\nMoves already used in this session: " +
+      used +
+      ".\nPrefer a move you have not used yet (" +
+      left +
+      ") when it honestly fits the learner's last answer. Never reuse a move just to vary."
+    );
+  }
+
   function messagesFor(extraInstruction) {
-    const msgs = [{ role: "system", content: SYSTEM }];
+    const msgs = [{ role: "system", content: systemFor() }];
     state.turns.forEach((t) => {
       msgs.push({
         role: t.role === "tutor" ? "assistant" : "user",
