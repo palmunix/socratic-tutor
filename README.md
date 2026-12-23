@@ -45,7 +45,9 @@ never got past your vocabulary.
 4. `enforceQuestion()` throws away anything that is not the final question, and rejects replies that
    contain no question at all. When that happens the same turn is retried once with a stricter
    instruction; if the model still explains, the app says so instead of showing the explanation.
-5. Your answers go back as the conversation history, so each question builds on your exact words.
+5. Your answers go back as the conversation history, so each question builds on your exact words. Once
+   a move has been used, the system prompt lists the moves still unused and asks the tutor to prefer
+   one of them when it honestly fits, so a session does not stay on *Clarify* forever.
 6. **I think I've got it** opens the wrap-up. Your conclusion is sent with an instruction to find its
    weakest part and ask one question about it. The tutor does not confirm or correct the conclusion.
 
@@ -98,9 +100,9 @@ shipped code runs end to end without an account. It also exposes fixtures for a 
 prose (`window.__proseChat`), one that is flaky (`window.__flakyChat`), one that mixes a statement
 with a question (`window.__mixedChat`) and one that returns 402 (`window.__failChat`).
 
-`page-tests.js` runs **97 assertions** covering the wiring before sign-in, the pure helpers, the
+`page-tests.js` runs **104 assertions** covering the wiring before sign-in, the pure helpers, the
 statement-stripping guard, the empty-input paths that must not call the model, the full exchange, move
-tracking, the retry, the 402 path, the wrap-up report and the transcript.
+tracking, the move-rotation instruction, the retry, the 402 path, the wrap-up report and the transcript.
 
 ```sh
 node build-harness.mjs
